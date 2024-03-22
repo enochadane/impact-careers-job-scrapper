@@ -1,9 +1,11 @@
 import puppeteerExtra from "puppeteer-extra";
 import StealthPlugin from "puppeteer-extra-plugin-stealth";
+import cron from "node-cron";
+
 import { getJobs } from "./lib/getJobs.js";
 import { getJobDescription } from "./lib/getJobDescription.js";
 import { sendJobsToBackend } from "./lib/sendJobsToBackend.js";
-import cron from "node-cron";
+import { parseRelativeTime } from "./lib/parseRelativeTime.js";
 
 puppeteerExtra.use(StealthPlugin());
 
@@ -29,6 +31,9 @@ export const scrapeJobs = async () => {
     const { description, applyLink } = await getJobDescription(page, url);
     jobs[i].description = description;
     jobs[i].applyLink = applyLink;
+
+    const time = parseRelativeTime(jobs[i].time);
+    jobs[i].time = time;
   }
 
   await sendJobsToBackend(jobs);
