@@ -23,4 +23,4 @@ jobs:
           script: |
             cd /home/ubuntu/impact-job-scrapper
             git pull origin main  # Pull latest changes from GitHub
-            sudo systemctl restart turnbnb-admin-panel-prod.service  # Restart your service
+            sudo systemctl restart impact-scrapper.service
