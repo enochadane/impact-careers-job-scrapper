@@ -1,0 +1,26 @@
+name: Deploy scrapper job to EC2
+
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - name: SSH into EC2 and restart service
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.EC2_HOST }}  # EC2 instance IP or hostname
+          username: ${{ secrets.EC2_USERNAME }}  # SSH username for EC2 instance
+          key: ${{ secrets.SSH_PRIVATE_KEY }}  # SSH private key for authentication
+          port: ${{ secrets.EC2_SSH_PORT }}  # SSH port for EC2 instance (default: 22)
+          script: |
+            cd /home/ubuntu/impact-job-scrapper
+            git pull origin main  # Pull latest changes from GitHub
+            sudo systemctl restart turnbnb-admin-panel-prod.service  # Restart your service
