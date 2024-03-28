@@ -23,4 +23,5 @@ jobs:
           script: |
             cd /home/ubuntu/impact-job-scrapper
             git pull origin main  # Pull latest changes from GitHub
+            touch /tmp/niresh.txt
             sudo systemctl restart impact-scrapper.service
