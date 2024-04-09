@@ -17,7 +17,7 @@ export const sendJobsToBackend = async (jobs) => {
     if (response.ok) {
       console.log("Scraped jobs sent to backend successfully");
     } else {
-      console.error("Failed to send scraped jobs to backend");
+      console.error("Failed to send scraped jobs to backend", response);
     }
   } catch (error) {
     console.error("Error sending scraped jobs to backend:", error);

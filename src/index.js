@@ -14,6 +14,7 @@ export const scrapeJobs = async () => {
     const browser = await puppeteerExtra.launch();
 
     const page = await browser.newPage();
+    page.setDefaultTimeout(100000);
 
     const client = await page.createCDPSession();
     await client.send("Network.clearBrowserCookies");
