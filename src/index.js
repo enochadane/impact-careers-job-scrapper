@@ -11,9 +11,7 @@ puppeteerExtra.use(StealthPlugin());
 
 export const scrapeJobs = async () => {
   try {
-    const browser = await puppeteerExtra.launch({
-      headless: false,
-    });
+    const browser = await puppeteerExtra.launch();
 
     const page = await browser.newPage();
 
