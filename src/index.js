@@ -11,7 +11,9 @@ puppeteerExtra.use(StealthPlugin());
 
 export const scrapeJobs = async () => {
   try {
-    const browser = await puppeteerExtra.launch();
+    const browser = await puppeteerExtra.launch({
+      args: ["--no-sandbox", "--disabled-setupid-sandbox"],
+    });
 
     const page = await browser.newPage();
     page.setDefaultTimeout(100000);
