@@ -12,6 +12,7 @@ puppeteerExtra.use(StealthPlugin());
 export const scrapeJobs = async () => {
   try {
     const browser = await puppeteerExtra.launch({
+      executablePath: '/usr/bin/chromium-browser',
       args: ["--no-sandbox", "--disabled-setupid-sandbox"],
     });
 
@@ -48,7 +49,7 @@ export const scrapeJobs = async () => {
 };
 
 // Schedule the scraper to run every 24 hours
-cron.schedule("0 0 0 * * *", async () => {
+cron.schedule("0 */5 * * * *", async () => {
   console.log("Starting scraper...");
   await scrapeJobs();
   console.log("Scraper completed.");
