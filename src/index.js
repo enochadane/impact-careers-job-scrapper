@@ -49,7 +49,7 @@ export const scrapeJobs = async () => {
 };
 
 // Schedule the scraper to run every 24 hours
-cron.schedule("0 */5 * * * *", async () => {
+cron.schedule("0 0 0 * * *", async () => {
   console.log("Starting scraper...");
   await scrapeJobs();
   console.log("Scraper completed.");
