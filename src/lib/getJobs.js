@@ -1,5 +1,5 @@
 export const getJobs = async (page, searchURL) => {
-  const jobListingSelector = "article.sc-5ee908bc-1.bmckQD";
+  const jobListingSelector = "article.sc-18d118e1-0.sc-24ac3a60-1.cShuPW.lbBfqa";
 
   await page.goto(searchURL, {
     waitUntil: "networkidle0",
